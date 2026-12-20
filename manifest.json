@@ -1,0 +1,9 @@
+{
+  "name": "SolidPatches",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/FoldingSolid/SolidPatches",
+  "description": "Optional fixes for Better Cosmetics, LateJoinPlus and REPO Scanner in R.E.P.O., including token display improvements and SharedUpgradesPlus rejoin compatibility.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305"
+  ]
+}

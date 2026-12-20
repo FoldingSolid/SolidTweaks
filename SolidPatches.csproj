@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Authors>FoldingSolid</Authors>
+    <RepositoryUrl>https://github.com/FoldingSolid/SolidPatches</RepositoryUrl>
+    <RestoreSources>$(MSBuildProjectDirectory)</RestoreSources>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(MSBuildProgramFiles32)/Steam/steamapps/common/REPO/REPO_Data/Managed</ManagedDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(APPDATA)/com.kesomannen.gale/repo/profiles/Default/BepInEx</BepInExDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(BepInExDir)/core/BepInEx.dll;$(BepInExDir)/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(ManagedDir)/Assembly-CSharp.dll;$(ManagedDir)/UnityEngine*.dll;$(ManagedDir)/PhotonUnityNetworking.dll;$(ManagedDir)/PhotonRealtime.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckPaths" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ManagedDir)/Assembly-CSharp.dll')" Text="Set ManagedDir to REPO_Data/Managed." />
+    <Error Condition="!Exists('$(BepInExDir)/core/BepInEx.dll')" Text="Set BepInExDir to the Default profile BepInEx folder." />
+  </Target>
+</Project>

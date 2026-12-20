@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.zip
+*.dll
+*.pdb
+Thunderstore/
+dist/
+artifacts/
+Directory.Build.props
