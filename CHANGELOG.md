@@ -4,6 +4,7 @@
 
 - Added `RechargePosition` for both Scanner meter styles. The default, `NearCursor`, places the meter 42 HUD units below the crosshair. Choose `Top` or `Bottom` for a centered meter five HUD units from that edge.
 - Position changes take effect on the next scan, including when the overcharge ring falls back to the battery.
+- Moved build instructions, testing steps and guidance on adding patches from the player README to `DEVELOPMENT.md` in the repository.
 
 ## 1.3.1
 

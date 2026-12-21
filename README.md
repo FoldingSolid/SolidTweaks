@@ -5,7 +5,7 @@ SolidPatches adds configurable fixes to R.E.P.O. and supported mods. Customize S
 ## Installation
 
 1. Install BepInExPack and SolidPatches with your mod manager, or place `SolidPatches.dll` under `BepInEx/plugins`.
-2. Install the mods you want to use separately. Use one copy of each. Menu and HUD changes run on each player's machine. Test lobby, rejoin and item recovery changes on the host.
+2. Install the mods you want to use separately. Use one copy of each. Menu and HUD changes run on each player's machine.
 3. Launch once to generate `BepInEx/config/FoldingSolid.SolidPatches.cfg`. Check the SolidPatches log entries for installed and skipped groups. Restart after editing the file.
 
 The version numbers in the headings identify the target mods. For the SolidPatches release history, see the [changelog](https://github.com/FoldingSolid/SolidPatches/blob/main/CHANGELOG.md).
@@ -30,7 +30,7 @@ The empty stack keeps its dim placeholder. Only coins spawned by Better Cosmetic
 
 The rejoin fix requires both mods. It does not provide upgrade sharing by itself. A build with the replacement rejoin postfix already present skips this patch group.
 
-Use unmodified target DLLs when testing. Disabling a SolidPatches option cannot reverse changes already saved into another DLL. Keep any backups outside the plugins folder.
+Use the original mod DLLs. Disabling a SolidPatches option cannot reverse changes already saved into another DLL. Keep any backups outside the plugins folder.
 
 ## REPO Scanner 1.4.3
 
@@ -133,38 +133,6 @@ SolidPatches tracks the selected mod by GUID, so reordering the list keeps the c
 ## SaveKeeper 1.4.0
 
 Under `[SaveKeeper]` in the SolidPatches config, set `EnableF7` to false to disable the save menu shortcut or `EnableF9` to false to disable the restore shortcut. Both default to true and follow your key rebindings. Repeated F9 presses cannot stack no-save warnings. Dismiss the warning to open it again with F9. Automatic save protection and shortcuts from other mods are unaffected.
-
-## Testing
-
-1. Check the startup log for installed or skipped groups and any Harmony errors. A missing optional mod is expected to be skipped.
-2. Open and close the main menu at different resolutions. Check the panel's position, coin count and animation. Watch for CoinStack errors on scene changes.
-3. Host a named lobby and check its name from a second client. Test the toggle with a fresh lobby.
-4. With both multiplayer mods, have a player disconnect and rejoin after upgrades change. Compare their expected levels and check the log for a failed SharedUpgradesRejoinLevels patch.
-5. Scan a cart from several steps away, then walk close and turn while the marker is active. Check for floating dots, normal distant markers and unchanged vanilla discovery effects.
-
-6. With Ping It installed, ping a scaled item and carry it while looking briefly away. Check the bracket size and label animation.
-7. On the host, check an embedded valuable after level generation and on first grab. Verify its position on a second client and check that ordinary items and carts remain in place.
-8. Test the value display, tumbling, eye movement and multiplayer object positioning during joins and scene changes. Check the log for guard warnings.
-9. Launch with ModpackFixes and confirm SolidPatches reports that the four shared groups are left to the original plugin.
-
-10. Start the game from the desktop. Check that Level Scaling slides in with the logo, opens on click and stays in place when returning from settings.
-
-11. Press F9 repeatedly in the main menu with no active save, then dismiss the warning and try again. Expect one popup at a time and a fresh warning after dismissal. Test each shortcut toggle independently and check that Escape still closes the save menu.
-
-12. Test both Scanner GUI versions. Scan, press again during cooldown and scan again when ready. Check for text, duplicate pulses, meter timing and overlap with a held tool. Repeat after changing levels and with the ring selected. Check that cooldown presses are silent and that TinyGlitch plays only the chosen sound. Try None with TinyGlitch to check muting. Test VignetteAndGlitch. Compare Yellow with the stamina text and check all five colors. Check all three positions with both meters, including after changing the position between scans and resizing the window.
-
-13. Filter MODS, open a mod, close the menu and reopen it. Verify the filter and right panel return. Clear the filter and repeat. Cancel an unsaved-changes prompt and check that the last confirmed selection is restored.
-14. Scan a cart and a small valuable while moving the camera. Check that the fill stays within the brackets at different aspect ratios and during both animations.
-
-## Building
-
-Run `build.bat` on Windows with the .NET SDK installed. The project reads R.E.P.O. assemblies from the default Steam installation and BepInEx from Gale's Default profile. Override the locations with `build.ps1 -ManagedDir <REPO_Data/Managed> -BepInExDir <BepInEx>`. No optional mod DLLs are required to compile.
-
-The Release DLL is in `bin/Release/netstandard2.1/`. Add a 256 × 256 icon.png beside the build script to generate `SolidPatches-1.3.2.zip` in the repository root. Use `build.bat -BuildOnly` to skip packaging.
-
-## Adding patches
-
-Put each mod's hooks in a file under `src/Patches/Mods/`. Register its GUID in ModCompatibility and add a soft dependency in Plugin.cs. Bind switches in Configuration, then register the group in PatchManager.Install. Validate the target signature before installing hooks. Use a separate group for each fix that can work independently.
 
 ## Credits
 
