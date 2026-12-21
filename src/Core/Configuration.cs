@@ -1,6 +1,6 @@
 using BepInEx.Configuration;
 
-namespace SolidPatches.Core
+namespace SolidTweaks.Core
 {
     internal sealed class Configuration
     {

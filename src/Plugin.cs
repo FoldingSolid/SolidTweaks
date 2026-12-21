@@ -1,10 +1,10 @@
 using BepInEx;
 using BepInEx.Logging;
-using SolidPatches.Core;
+using SolidTweaks.Core;
 
-namespace SolidPatches
+namespace SolidTweaks
 {
-    [BepInPlugin(Id, "SolidPatches", "1.3.2")]
+    [BepInPlugin(Id, "SolidTweaks", "1.3.2")]
     [BepInDependency(ModCompatibility.Cosmetics, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(ModCompatibility.LateJoin, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(ModCompatibility.Upgrades, BepInDependency.DependencyFlags.SoftDependency)]
@@ -17,7 +17,7 @@ namespace SolidPatches
     [BepInDependency("Vippy.ScalerCore", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
-        internal const string Id = "FoldingSolid.SolidPatches";
+        internal const string Id = "FoldingSolid.SolidTweaks";
         internal static ManualLogSource Log;
         private PatchManager patches;
         private static BepInEx.Configuration.ConfigEntry<bool> verbose;

@@ -2,7 +2,7 @@ using System;
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace SolidPatches.Patches.Mods
+namespace SolidTweaks.Patches.Mods
 {
     internal enum ScanSound
     {

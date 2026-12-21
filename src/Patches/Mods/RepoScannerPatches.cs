@@ -5,11 +5,11 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
-using SolidPatches.Core;
+using SolidTweaks.Core;
 using UnityEngine;
-using static SolidPatches.Core.ModCompatibility;
+using static SolidTweaks.Core.ModCompatibility;
 
-namespace SolidPatches.Patches.Mods
+namespace SolidTweaks.Patches.Mods
 {
     internal static class RepoScannerPatches
     {

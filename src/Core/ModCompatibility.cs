@@ -2,7 +2,7 @@ using System;
 using System.Reflection;
 using BepInEx.Bootstrap;
 
-namespace SolidPatches.Core
+namespace SolidTweaks.Core
 {
     internal static class ModCompatibility
     {

@@ -1,4 +1,4 @@
-# SolidPatches development
+# SolidTweaks development
 
 ## Testing
 
@@ -13,7 +13,7 @@ Test lobby, rejoin and item recovery changes on the host.
 6. With Ping It installed, ping a scaled item and carry it while looking briefly away. Check the bracket size and label animation.
 7. On the host, check an embedded valuable after level generation and on first grab. Verify its position on a second client and check that ordinary items and carts remain in place.
 8. Test the value display, tumbling, eye movement and multiplayer object positioning during joins and scene changes. Check the log for guard warnings.
-9. Launch with ModpackFixes and confirm SolidPatches reports that the four shared groups are left to the original plugin.
+9. Launch with ModpackFixes and confirm SolidTweaks reports that the four shared groups are left to the original plugin.
 
 10. Start the game from the desktop. Check that Level Scaling slides in with the logo, opens on click and stays in place when returning from settings.
 
@@ -28,7 +28,7 @@ Test lobby, rejoin and item recovery changes on the host.
 
 Run `build.bat` on Windows with the .NET SDK installed. The project reads R.E.P.O. assemblies from the default Steam installation and BepInEx from Gale's Default profile. Override the locations with `build.ps1 -ManagedDir <REPO_Data/Managed> -BepInExDir <BepInEx>`. No optional mod DLLs are required to compile.
 
-The Release DLL is in `bin/Release/netstandard2.1/`. Add a 256 × 256 icon.png beside the build script to generate `SolidPatches-1.3.2.zip` in the repository root. Use `build.bat -BuildOnly` to skip packaging.
+The Release DLL is in `bin/Release/netstandard2.1/`. Add a 256 × 256 icon.png beside the build script to generate `SolidTweaks-1.3.2.zip` in the repository root. Use `build.bat -BuildOnly` to skip packaging.
 
 ## Adding patches
 

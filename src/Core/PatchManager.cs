@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using SolidPatches.Patches.Mods;
-using SolidPatches.Patches.Factor;
+using SolidTweaks.Patches.Mods;
+using SolidTweaks.Patches.Factor;
 
-namespace SolidPatches.Core
+namespace SolidTweaks.Core
 {
     internal sealed class PatchManager : IDisposable
     {
@@ -29,7 +29,7 @@ namespace SolidPatches.Core
                 Try("RuntimeNullGuards", h => { RuntimeNullGuardsModule.Init(file, h); return true; });
                 Try("SpawnUnclipFix", h => { ValuableSpawnUnclipModule.Init(file, h, plugin); return true; });
             }
-            Plugin.Log.LogInfo($"SolidPatches ready. {installed.Count} patch groups installed.");
+            Plugin.Log.LogInfo($"SolidTweaks ready. {installed.Count} patch groups installed.");
         }
 
         // Each feature owns its hooks so a partial install can be rolled back independently.

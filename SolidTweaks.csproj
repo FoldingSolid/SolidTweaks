@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <Version>1.3.2</Version>
     <Authors>FoldingSolid</Authors>
-    <RepositoryUrl>https://github.com/FoldingSolid/SolidPatches</RepositoryUrl>
+    <RepositoryUrl>https://github.com/FoldingSolid/SolidTweaks</RepositoryUrl>
     <RestoreSources>$(MSBuildProjectDirectory)</RestoreSources>
     <ManagedDir Condition="'$(ManagedDir)' == ''">$(MSBuildProgramFiles32)/Steam/steamapps/common/REPO/REPO_Data/Managed</ManagedDir>
     <BepInExDir Condition="'$(BepInExDir)' == ''">$(APPDATA)/com.kesomannen.gale/repo/profiles/Default/BepInEx</BepInExDir>

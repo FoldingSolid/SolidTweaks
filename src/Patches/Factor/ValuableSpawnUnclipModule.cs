@@ -9,9 +9,9 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 
-using static SolidPatches.Core.ModCompatibility;
+using static SolidTweaks.Core.ModCompatibility;
 
-namespace SolidPatches.Patches.Factor;
+namespace SolidTweaks.Patches.Factor;
 
 internal static class ValuableSpawnUnclipModule
 {

@@ -6,13 +6,13 @@ param(
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-    dotnet build SolidPatches.csproj -c Release --nologo "-p:ManagedDir=$ManagedDir" "-p:BepInExDir=$BepInExDir"
+    dotnet build SolidTweaks.csproj -c Release --nologo "-p:ManagedDir=$ManagedDir" "-p:BepInExDir=$BepInExDir"
     if ($LASTEXITCODE) { throw 'Build failed.' }
-    $dll = Get-Item bin/Release/netstandard2.1/SolidPatches.dll
+    $dll = Get-Item bin/Release/netstandard2.1/SolidTweaks.dll
     $version = [Reflection.AssemblyName]::GetAssemblyName($dll.FullName).Version.ToString(3)
     $manifest = Get-Content manifest.json -Raw | ConvertFrom-Json
-    if ($manifest.name -cne 'SolidPatches' -or $version -ne $manifest.version_number -or
-        !(Get-Content src/Plugin.cs -Raw).Contains(('BepInPlugin(Id, "SolidPatches", "{0}")' -f $version))) {
+    if ($manifest.name -cne 'SolidTweaks' -or $version -ne $manifest.version_number -or
+        !(Get-Content src/Plugin.cs -Raw).Contains(('BepInPlugin(Id, "SolidTweaks", "{0}")' -f $version))) {
         throw 'Check the plugin name and version in the project, Plugin.cs and manifest.'
     }
     if ($BuildOnly) { return }
@@ -27,7 +27,7 @@ try {
             throw 'Expected a 256x256 PNG icon.'
         }
     } finally { $image.Dispose() }
-    $zip = Join-Path $PSScriptRoot "SolidPatches-$version.zip"
+    $zip = Join-Path $PSScriptRoot "SolidTweaks-$version.zip"
     $files = @($dll.FullName, 'manifest.json', 'README.md', 'CHANGELOG.md', 'icon.png')
     Compress-Archive -LiteralPath $files -DestinationPath $zip -Force
     Add-Type -AssemblyName System.IO.Compression.FileSystem

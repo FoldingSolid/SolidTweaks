@@ -2,11 +2,11 @@ using System;
 using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
-using SolidPatches.Core;
+using SolidTweaks.Core;
 using UnityEngine;
-using static SolidPatches.Core.ModCompatibility;
+using static SolidTweaks.Core.ModCompatibility;
 
-namespace SolidPatches.Patches.Mods
+namespace SolidTweaks.Patches.Mods
 {
     internal enum ScanEffect { Vignette, TinyGlitch, VignetteAndGlitch, None }
     internal enum ScanColor { Blue, Red, Yellow, Green, White }

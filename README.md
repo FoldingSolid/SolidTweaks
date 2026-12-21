@@ -1,14 +1,14 @@
-# SolidPatches
+# SolidTweaks
 
-SolidPatches adds configurable fixes to R.E.P.O. and supported mods. Customize Scanner's HUD, remember the last MODS search, manage SaveKeeper shortcuts and adjust menu animations. The plugin applies patches at runtime and leaves the original DLLs unchanged.
+SolidTweaks adds configurable fixes to R.E.P.O. and supported mods. Customize Scanner's HUD, remember the last MODS search, manage SaveKeeper shortcuts and adjust menu animations. The plugin applies patches at runtime and leaves the original DLLs unchanged.
 
 ## Installation
 
-1. Install BepInExPack and SolidPatches with your mod manager, or place `SolidPatches.dll` under `BepInEx/plugins`.
+1. Install BepInExPack and SolidTweaks with your mod manager, or place `SolidTweaks.dll` under `BepInEx/plugins`.
 2. Install the mods you want to use separately. Use one copy of each. Menu and HUD changes run on each player's machine.
-3. Launch once to generate `BepInEx/config/FoldingSolid.SolidPatches.cfg`. Check the SolidPatches log entries for installed and skipped groups. Restart after editing the file.
+3. Launch once to generate `BepInEx/config/FoldingSolid.SolidTweaks.cfg`. Check the SolidTweaks log entries for installed and skipped groups. Restart after editing the file.
 
-The version numbers in the headings identify the target mods. For the SolidPatches release history, see the [changelog](https://github.com/FoldingSolid/SolidPatches/blob/main/CHANGELOG.md).
+The version numbers in the headings identify the target mods. For the SolidTweaks release history, see the [changelog](https://github.com/FoldingSolid/SolidTweaks/blob/main/CHANGELOG.md).
 
 ## Better Cosmetics 1.1.0
 
@@ -30,15 +30,15 @@ The empty stack keeps its dim placeholder. Only coins spawned by Better Cosmetic
 
 The rejoin fix requires both mods. It does not provide upgrade sharing by itself. A build with the replacement rejoin postfix already present skips this patch group.
 
-Use the original mod DLLs. Disabling a SolidPatches option cannot reverse changes already saved into another DLL. Keep any backups outside the plugins folder.
+Use the original mod DLLs. Disabling a SolidTweaks option cannot reverse changes already saved into another DLL. Keep any backups outside the plugins folder.
 
 ## REPO Scanner 1.4.3
 
 ### Scanner HUD
 
-SolidPatches replaces Scanner's legacy and modern status displays with a text-free recharge meter. A successful scan triggers a local screen effect and sound. Pressing the key during cooldown leaves the current animation alone.
+SolidTweaks replaces Scanner's legacy and modern status displays with a text-free recharge meter. A successful scan triggers a local screen effect and sound. Pressing the key during cooldown leaves the current animation alone.
 
-These are the defaults for a new profile in `BepInEx/config/FoldingSolid.SolidPatches.cfg`. Updating the plugin preserves existing choices.
+These are the defaults for a new profile in `BepInEx/config/FoldingSolid.SolidTweaks.cfg`. Updating the plugin preserves existing choices.
 
 ```ini
 [REPO Scanner]
@@ -83,7 +83,7 @@ Choose one `ScanSound` per successful scan. The camera glitch uses the selected 
 
 ### Recharge meter
 
-Keep `Create GUI = true` in Scanner's own `Kistras-Scanner.cfg`. Pick a style and position in SolidPatches. Both meters brighten when the cooldown ends and then fade away.
+Keep `Create GUI = true` in Scanner's own `Kistras-Scanner.cfg`. Pick a style and position in SolidTweaks. Both meters brighten when the cooldown ends and then fade away.
 
 | RechargeStyle | Appearance |
 | --- | --- |
@@ -107,7 +107,7 @@ To keep the previous top-center placement, set `RechargePosition = Top`. Changes
 
 ## Fixes adapted from ModpackFixes 1.3.0
 
-These four groups are enabled by default. If BepInEx loads Factor's ModpackFixes, SolidPatches skips all four to avoid duplicate hooks, even if individual options are disabled in the original. The other SolidPatches groups still run. To use the built-in versions, run without ModpackFixes and configure these sections in `FoldingSolid.SolidPatches.cfg`. Settings from the original plugin are not imported.
+These four groups are enabled by default. If BepInEx loads Factor's ModpackFixes, SolidTweaks skips all four to avoid duplicate hooks, even if individual options are disabled in the original. The other SolidTweaks groups still run. To use the built-in versions, run without ModpackFixes and configure these sections in `FoldingSolid.SolidTweaks.cfg`. Settings from the original plugin are not imported.
 
 | Section | Settings and behavior |
 | --- | --- |
@@ -122,9 +122,9 @@ The host tests possible positions before moving an item. The search excludes tru
 
 With `RememberModMenu = true` under `[REPOConfig]`, closing and reopening **MODS** restores your search and the last mod settings page you opened. Clearing the search clears the remembered filter. Both the search and selection reset when the game closes.
 
-SolidPatches tracks the selected mod by GUID, so reordering the list keeps the correct page selected. REPOConfig still prompts you about unsaved changes. Set `RememberModMenu = false` and restart to disable menu memory.
+SolidTweaks tracks the selected mod by GUID, so reordering the list keeps the correct page selected. REPOConfig still prompts you about unsaved changes. Set `RememberModMenu = false` and restart to disable menu memory.
 
-[ImprovedMessaging 1.1.0](https://github.com/FoldingSolid/ImprovedMessaging) optionally adds Ctrl+A, Ctrl+C, Ctrl+X and Ctrl+V to **Mod Search**. SolidPatches remembers the edited query whether you type or paste it.
+[ImprovedMessaging 1.1.0](https://github.com/FoldingSolid/ImprovedMessaging) optionally adds Ctrl+A, Ctrl+C, Ctrl+X and Ctrl+V to **Mod Search**. SolidTweaks remembers the edited query whether you type or paste it.
 
 ## LevelScaling 2.1.1
 
@@ -132,7 +132,7 @@ SolidPatches tracks the selected mod by GUID, so reordering the list keeps the c
 
 ## SaveKeeper 1.4.0
 
-Under `[SaveKeeper]` in the SolidPatches config, set `EnableF7` to false to disable the save menu shortcut or `EnableF9` to false to disable the restore shortcut. Both default to true and follow your key rebindings. Repeated F9 presses cannot stack no-save warnings. Dismiss the warning to open it again with F9. Automatic save protection and shortcuts from other mods are unaffected.
+Under `[SaveKeeper]` in the SolidTweaks config, set `EnableF7` to false to disable the save menu shortcut or `EnableF9` to false to disable the restore shortcut. Both default to true and follow your key rebindings. Repeated F9 presses cannot stack no-save warnings. Dismiss the warning to open it again with F9. Automatic save protection and shortcuts from other mods are unaffected.
 
 ## Credits
 

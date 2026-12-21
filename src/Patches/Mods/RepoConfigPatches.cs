@@ -4,11 +4,11 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using HarmonyLib;
-using SolidPatches.Core;
+using SolidTweaks.Core;
 using UnityEngine;
-using static SolidPatches.Core.ModCompatibility;
+using static SolidTweaks.Core.ModCompatibility;
 
-namespace SolidPatches.Patches.Mods
+namespace SolidTweaks.Patches.Mods
 {
     internal static class RepoConfigPatches
     {

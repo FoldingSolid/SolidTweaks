@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Renamed SolidPatches to SolidTweaks. The new BepInEx ID is `FoldingSolid.SolidTweaks` and settings are stored in `FoldingSolid.SolidTweaks.cfg`.
+
 ## 1.3.2
 
 - Added `RechargePosition` for both Scanner meter styles. The default, `NearCursor`, places the meter 42 HUD units below the crosshair. Choose `Top` or `Bottom` for a centered meter five HUD units from that edge.

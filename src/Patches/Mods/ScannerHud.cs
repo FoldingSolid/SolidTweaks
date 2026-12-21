@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SolidPatches.Patches.Mods
+namespace SolidTweaks.Patches.Mods
 {
     // Only borrow visual assets. Cloning BatteryUI would also register a second gameplay singleton.
     internal sealed class ScannerHud : MonoBehaviour
@@ -35,7 +35,7 @@ namespace SolidPatches.Patches.Mods
 
         internal static ScannerHud Create(Transform parent)
         {
-            var root = Rect("SolidPatches Scanner", parent, 0, 0);
+            var root = Rect("SolidTweaks Scanner", parent, 0, 0);
             Stretch(root);
             return root.gameObject.AddComponent<ScannerHud>();
         }

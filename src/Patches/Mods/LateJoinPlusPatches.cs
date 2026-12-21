@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using SolidPatches.Core;
-using static SolidPatches.Core.ModCompatibility;
+using SolidTweaks.Core;
+using static SolidTweaks.Core.ModCompatibility;
 
-namespace SolidPatches.Patches.Mods
+namespace SolidTweaks.Patches.Mods
 {
     internal static class LateJoinPlusPatches
     {
