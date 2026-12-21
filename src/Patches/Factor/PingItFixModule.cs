@@ -1,4 +1,4 @@
-// Adapted from Factor’s ModpackFixes 1.3.0 (PingItFixModule).
+// Adapted from code by Factor (PingItFixModule).
 #nullable enable annotations
 using System;
 using System.Collections.Generic;

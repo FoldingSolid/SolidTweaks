@@ -1,4 +1,4 @@
-// Adapted from Factor’s ModpackFixes 1.3.0 (ValuableSpawnUnclipModule).
+// Adapted from code by Factor (ValuableSpawnUnclipModule).
 #nullable enable annotations
 using System;
 using System.Collections;

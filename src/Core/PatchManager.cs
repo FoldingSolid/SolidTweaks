@@ -19,7 +19,7 @@ namespace SolidTweaks.Core
             SaveKeeperPatches.Install(this, plugin.Config);
             RepoConfigPatches.Install(this, plugin.Config);
             if (ModCompatibility.Loaded(ModCompatibility.FactorFixes))
-                Plugin.Log.LogInfo("ModpackFixes loaded. Leaving its four shared modules to the original plugin.");
+                Plugin.Log.LogInfo("Skipping four shared fixes because the original plugin is loaded.");
             else
             {
                 var file = plugin.Config;

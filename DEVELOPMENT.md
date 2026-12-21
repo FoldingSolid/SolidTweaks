@@ -13,7 +13,7 @@ Test lobby, rejoin and item recovery changes on the host.
 6. With Ping It installed, ping a scaled item and carry it while looking briefly away. Check the bracket size and label animation.
 7. On the host, check an embedded valuable after level generation and on first grab. Verify its position on a second client and check that ordinary items and carts remain in place.
 8. Test the value display, tumbling, eye movement and multiplayer object positioning during joins and scene changes. Check the log for guard warnings.
-9. Launch with ModpackFixes and confirm SolidTweaks reports that the four shared groups are left to the original plugin.
+9. Launch with the plugin identified by `ModCompatibility.FactorFixes` and confirm the log reports that SolidTweaks skipped the four shared fixes.
 
 10. Start the game from the desktop. Check that Level Scaling slides in with the logo, opens on click and stays in place when returning from settings.
 

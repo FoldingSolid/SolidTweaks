@@ -1,9 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- Renamed SolidPatches to SolidTweaks. The new BepInEx ID is `FoldingSolid.SolidTweaks` and settings are stored in `FoldingSolid.SolidTweaks.cfg`.
-
 ## 1.3.2
 
 - Added `RechargePosition` for both Scanner meter styles. The default, `NearCursor`, places the meter 42 HUD units below the crosshair. Choose `Top` or `Bottom` for a centered meter five HUD units from that edge.
@@ -57,7 +53,7 @@
 
 ## 1.1.0
 
-- Adapted four fixes from Factor's ModpackFixes 1.3.0. SolidPatches skips them when ModpackFixes is loaded.
+- Added four fixes adapted from code by Factor and a compatibility check to prevent duplicate patches.
 - Fixed oversized Ping It brackets on scaled objects and reduced flickering on carried item labels.
 - Added a multiplayer fallback for objects missing PhotonTransformView.
 - Added configurable null checks for value screens, tumbling, eye tracking and optional REPOAlchemy cauldrons. The first suppressed exception per method is logged.

@@ -105,9 +105,9 @@ To keep the previous top-center placement, set `RechargePosition = Top`. Changes
 
 `FixFloatingScanNodes` defaults to true. Scanner markers fade out when their projected bounds exceed twice the viewport width or height, cross the camera plane or contain invalid coordinates. The game can show them again during the same scan when the projection recovers. This applies to all scanner categories and keeps carts scannable. It does not change the scan radius or duration.
 
-## Fixes adapted from ModpackFixes 1.3.0
+## Built-in fixes
 
-These four groups are enabled by default. If BepInEx loads Factor's ModpackFixes, SolidTweaks skips all four to avoid duplicate hooks, even if individual options are disabled in the original. The other SolidTweaks groups still run. To use the built-in versions, run without ModpackFixes and configure these sections in `FoldingSolid.SolidTweaks.cfg`. Settings from the original plugin are not imported.
+These four groups are enabled by default. Configure them in `FoldingSolid.SolidTweaks.cfg`. When the original plugin by Factor is loaded, SolidTweaks skips all four groups to avoid duplicate hooks, even if individual options are disabled in that plugin. Other SolidTweaks groups still run.
 
 | Section | Settings and behavior |
 | --- | --- |
@@ -136,6 +136,6 @@ Under `[SaveKeeper]` in the SolidTweaks config, set `EnableF7` to false to disab
 
 ## Credits
 
-PingItFix, SetPositionNullGuard, RuntimeNullGuards and SpawnUnclipFix were adapted from [ModpackFixes 1.3.0 by Factor](https://thunderstore.io/c/repo/p/Factor/ModpackFixes/).
+PingItFix, SetPositionNullGuard, RuntimeNullGuards and SpawnUnclipFix were adapted from code by Factor.
 
 Integrates with Better Cosmetics by Zyhloh, LateJoinPlus by RicketyWrecked, SharedUpgradesPlus by Vippy and REPO Scanner by Kistras. No third-party mod DLLs are included.

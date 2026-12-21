@@ -1,4 +1,4 @@
-// Adapted from Factor’s ModpackFixes 1.3.0 (SetPositionNullGuardModule).
+// Adapted from code by Factor (SetPositionNullGuardModule).
 #nullable enable annotations
 using System;
 using System.Reflection;
