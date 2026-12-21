@@ -4,12 +4,13 @@ namespace SolidPatches.Core
 {
     internal sealed class Configuration
     {
-        internal readonly bool Center, Cleanup, Stack, PlainName, Rejoin, FixFloatingScanNodes;
+        internal readonly bool Center, Cleanup, Stack, PlainName, Rejoin, FixFloatingScanNodes, SlideLevelScalingButton;
         internal readonly int Limit;
         internal Configuration(ConfigFile file)
         {
             const string bc = "Better Cosmetics";
             const string lj = "LateJoinPlus";
+            SlideLevelScalingButton = file.Bind("LevelScaling", "SlideLevelScalingButton", true, "Slide the Level Scaling button in with the left panel during the main menu intro.").Value;
             FixFloatingScanNodes = file.Bind("REPO Scanner", "FixFloatingScanNodes", true, "Hide scanner markers with invalid or oversized projections until they recover.").Value;
             Center = file.Bind(bc, "CenterTokenDisplay", true, "Slide the token panel up into the bottom center of the main menu.").Value;
             Cleanup = file.Bind(bc, "SafeTokenCleanup", true, "Skip the duplicate vanilla destruction effect on display coins.").Value;

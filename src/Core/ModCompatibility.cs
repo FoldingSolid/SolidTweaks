@@ -6,6 +6,27 @@ namespace SolidPatches.Core
 {
     internal static class ModCompatibility
     {
+        internal const string FactorFixes = "Factor.ModpackFixes";
+        internal const string PingIt = "eberk30.pingit";
+
+        internal static bool Loaded(string guid) =>
+            Chainloader.PluginInfos.TryGetValue(guid, out var plugin) && plugin.Instance;
+
+        // Avoid missing-type warnings for optional integrations.
+        internal static Type OptionalType(string fullName)
+        {
+            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                if (assembly.IsDynamic) continue;
+                var type = assembly.GetType(fullName, false);
+                if (type != null) return type;
+            }
+            return null;
+        }
+
+        internal const string LevelScaling = "Swaggies.LevelScaling";
+        internal const string SaveKeeper = "zichen.savekeeper";
+        internal const string RepoConfig = "nickklmao.repoconfig";
         internal const string Scanner = "Kistras-Scanner";
         internal const string Cosmetics = "zyhloh.bettercosmetics";
         internal const string LateJoin = "ricketywrecked.repo.latejoinplus";

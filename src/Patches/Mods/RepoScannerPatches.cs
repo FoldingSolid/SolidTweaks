@@ -16,15 +16,18 @@ namespace SolidPatches.Patches.Mods
         // Scanner calls CustomSetup synchronously. Track individual graphics, never the
         // target object: vanilla can display its own marker on the very same item.
         [ThreadStatic] private static bool scanning;
-        private static readonly ConditionalWeakTable<ValuableDiscoverGraphic, object> markers = new();
-        private static readonly object tag = new object();
+        private static readonly ConditionalWeakTable<ValuableDiscoverGraphic, Marker> markers = new();
 
-        internal static void Install(PatchManager manager, Configuration options)
+        internal static void Install(PatchManager manager, Configuration options, BepInEx.Configuration.ConfigFile file)
         {
-            if (!options.FixFloatingScanNodes) return;
+            // The HUD and projection guard can be used independently.
             var scanner = Find(Scanner, "1.4.3");
             if (scanner == null) return;
-            manager.Try("FixFloatingScanNodes", hooks =>
+            ScannerHudPatches.Install(manager, scanner, file);
+            bool fit = file.Bind("REPO Scanner", "FitMarkerBackground", true,
+                "Keep the translucent scan fill within the animated corner brackets.").Value;
+            if (!fit && !options.FixFloatingScanNodes) return;
+            manager.Try("ScannerMarkers", hooks =>
             {
                 var scan = Require(scanner.GetType("REPO_Scanner.Scanner", true), "Scan", typeof(void), true);
                 var graphic = typeof(ValuableDiscoverGraphic);
@@ -32,12 +35,77 @@ namespace SolidPatches.Patches.Mods
                 var update = Require(graphic, "Update", typeof(void), false);
                 HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(RepoScannerPatches), name);
 
-                hooks.Patch(update, transpiler: Hook(nameof(GuardProjection)));
+                if (fit) hooks.Patch(update, postfix: Hook(nameof(FitBackground)));
                 hooks.Patch(setup, postfix: Hook(nameof(TagMarker)));
                 hooks.Patch(scan, prefix: Hook(nameof(BeginScan)), finalizer: Hook(nameof(EndScan)));
                 return true;
             });
+            if (options.FixFloatingScanNodes)
+                manager.Try("FixFloatingScanNodes", hooks =>
+                {
+                    var update = Require(typeof(ValuableDiscoverGraphic), "Update", typeof(void), false);
+                    hooks.Patch(update, transpiler: new HarmonyMethod(typeof(RepoScannerPatches), nameof(GuardProjection)));
+                    return true;
+                });
         }
+
+        // A corner's pivot can be at the inner tip of the L. Cache the actual
+        // UI rectangles once, including child images on composite brackets.
+        private sealed class Marker
+        {
+            internal RectTransform[] Parts;
+
+            internal void CacheParts(ValuableDiscoverGraphic graphic)
+            {
+                var parts = new List<RectTransform>(4);
+                void Add(RectTransform corner)
+                {
+                    var images = corner.GetComponentsInChildren<UnityEngine.UI.Graphic>(true);
+                    if (images.Length == 0) parts.Add(corner);
+                    foreach (var image in images) parts.Add(image.rectTransform);
+                }
+                Add(graphic.topLeft);
+                Add(graphic.topRight);
+                Add(graphic.botLeft);
+                Add(graphic.botRight);
+                Parts = parts.ToArray();
+            }
+        }
+
+        private static readonly Vector3[] cornersBuffer = new Vector3[4];
+
+        private static void FitBackground(ValuableDiscoverGraphic __instance)
+        {
+            var graphic = __instance;
+            if (!markers.TryGetValue(graphic, out var marker) || !graphic.middle || !graphic.topLeft ||
+                !graphic.topRight || !graphic.botLeft || !graphic.botRight) return;
+
+            if (marker.Parts == null) marker.CacheParts(graphic);
+            var fill = graphic.middle;
+            var toFill = fill.worldToLocalMatrix;
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            foreach (var part in marker.Parts)
+            {
+                if (!part || !part.gameObject.activeInHierarchy) continue;
+                part.GetWorldCorners(cornersBuffer);
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector2 point = toFill.MultiplyPoint3x4(cornersBuffer[i]);
+                    if (!Finite(point.x) || !Finite(point.y)) return;
+                    min = Vector2.Min(min, point);
+                    max = Vector2.Max(max, point);
+                }
+            }
+
+            var size = max - min;
+            if (size.x <= 0f || size.y <= 0f || !Finite(size.x) || !Finite(size.y)) return;
+            // Use the old transform to compute the new pivot before changing the fill.
+            var pivot = fill.TransformPoint(min + Vector2.Scale(size, fill.pivot));
+            fill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
+            fill.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
+            fill.position = pivot;
+        }
+
 
         private static void BeginScan(out bool __state)
         {
@@ -49,7 +117,7 @@ namespace SolidPatches.Patches.Mods
 
         private static void TagMarker(ValuableDiscoverGraphic __instance)
         {
-            if (scanning) markers.GetValue(__instance, _ => tag);
+            if (scanning) markers.GetValue(__instance, _ => new Marker());
         }
 
         private static bool ShouldHide(ValuableDiscoverGraphic graphic, Vector3[] corners, ref Rect rect)
