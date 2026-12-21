@@ -7,7 +7,4 @@ obj/
 *.zip
 *.dll
 *.pdb
-Thunderstore/
-dist/
-artifacts/
 Directory.Build.props
